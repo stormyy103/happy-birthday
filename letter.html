@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anuska 🎂</title>
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,#f8e1f4,#e0c3f7,#c2e6ff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.letter{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    text-align:center;
+    animation:pop 0.7s ease;
+    position:relative;
+}
+
+@keyframes pop{
+    from{transform:translateY(-50px) scale(0.8);opacity:0;}
+    to{transform:translateY(0) scale(1);opacity:1;}
+}
+
+h1{
+    color:#6a4c93;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:1.1rem;
+    line-height:1.6;
+    color:#333;
+    text-align:left;
+}
+
+.back-button{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    background:#6a4c93;
+    color:white;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+.back-button:hover{
+    background:#ff6b8a;
+}
+
+/* Floating hearts */
+.floating{
+    position:absolute;
+    top:0;
+    left:0;
+    font-size:20px;
+    opacity:0.7;
+    animation:float 5s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(-80px) rotate(20deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="letter" id="letter">
+    <h1>Happy Birthday Anushka 🎉</h1>
+    <div class="message" id="typed-text">
+
+
+Yo Nikks, 
+Happy Happy birthday. It's your day. You definitely earned a celebration after those board papers. 
+        It's going to be a big year with you moving on to higher studies. Hope your day is relaxing & sleepy exactly how you want it to be. You deserve it..
+        Last but never least — wherever life takes you, know that I'm always in your corner. Goodbye for today, but never for good. ❤️
+    </div>
+
+    <a href="index.html" class="back-button">← Back</a>
+</div>
+
+<!-- Audio -->
+<audio id="music" autoplay loop>
+    <source src="memories.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating hearts -->
+<script>
+const hearts = ['❤️','💖','💜','💛','💚'];
+for(let i=0;i<20;i++){
+    let span = document.createElement('span');
+    span.classList.add('floating');
+    span.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    span.style.left = Math.random()*100 + 'vw';
+    span.style.fontSize = 15 + Math.random()*25 + 'px';
+    span.style.animationDuration = 3 + Math.random()*4 + 's';
+    document.body.appendChild(span);
+}
+</script>
+
+</body>
+</html>

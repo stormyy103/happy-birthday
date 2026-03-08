@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anushka</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Comic Sans MS', cursive, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e 0%,#fad0c4 100%);
+height:100vh;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.container{
+text-align:center;
+z-index:10;
+padding:2rem;
+max-width:800px;
+background-color:rgba(255,255,255,0.2);
+border-radius:20px;
+backdrop-filter:blur(5px);
+box-shadow:0 8px 32px rgba(255,105,180,0.3);
+}
+
+h1{
+font-size:3.5rem;
+color:#FF1493;
+margin-bottom:1.5rem;
+text-shadow:
+0 0 10px white,
+0 0 20px white,
+0 0 30px #ff1493;
+animation:bounce-in 1.5s ease;
+}
+
+.subtitle{
+font-size:1.8rem;
+color:#8A2BE2;
+margin-bottom:2rem;
+}
+
+.next-button{
+padding:1rem 3rem;
+font-size:1.5rem;
+background:linear-gradient(45deg,#FF1493,#8A2BE2);
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+box-shadow:0 4px 15px rgba(255,20,147,0.5);
+transition:all 0.3s ease;
+opacity:0;
+animation:fade-in 1s forwards 2s;
+}
+
+.next-button:hover{
+transform:scale(1.05) translateY(-5px);
+}
+
+.audio-controls{
+position:fixed;
+bottom:20px;
+right:20px;
+background-color:rgba(255,255,255,0.7);
+padding:10px;
+border-radius:50px;
+display:flex;
+align-items:center;
+z-index:100;
+}
+
+.audio-controls button{
+background:none;
+border:none;
+font-size:1.5rem;
+cursor:pointer;
+color:#FF1493;
+margin-right:10px;
+}
+
+.audio-controls input{
+width:100px;
+}
+
+@keyframes bounce-in{
+0%{transform:scale(0.5);}
+60%{transform:scale(1.1);}
+80%{transform:scale(0.95);}
+100%{transform:scale(1);}
+}
+
+@keyframes fade-in{
+0%{opacity:0;transform:translateY(20px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Happy Birthday<br>Nikks 🎉🎂</h1>
+
+<p class="subtitle">
+Ready for your special surprise? Click to continue!
+</p>
+
+<button class="next-button" onclick="goToNextPage()">Let's Go! ✨</button>
+</div>
+
+<!-- AUDIO CONTROLS -->
+<div class="audio-controls">
+<button id="play-pause">▶️</button>
+<input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+</div>
+
+<!-- BIRTHDAY SONG -->
+<audio id="birthday-song" loop>
+<source src="hbd.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+
+<script>
+
+const audio=document.getElementById("birthday-song");
+const playPauseBtn=document.getElementById("play-pause");
+const volumeControl=document.getElementById("volume");
+
+let isPlaying=false;
+
+audio.volume=volumeControl.value;
+
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+audio.play().then(()=>{
+isPlaying=true;
+playPauseBtn.textContent="⏸️";
+}).catch(()=>{});
+},1000);
+});
+
+playPauseBtn.addEventListener("click",()=>{
+if(isPlaying){
+audio.pause();
+playPauseBtn.textContent="▶️";
+}else{
+audio.play();
+playPauseBtn.textContent="⏸️";
+}
+isPlaying=!isPlaying;
+});
+
+volumeControl.addEventListener("input",()=>{
+audio.volume=volumeControl.value;
+});
+
+function goToNextPage(){
+gsap.to(".next-button",{
+scale:1.2,
+yoyo:true,
+repeat:1,
+duration:0.3,
+onComplete:()=>{
+window.location.href="memorylane.html";
+}
+});
+}
+
+</script>
+
+</body>
+</html>
